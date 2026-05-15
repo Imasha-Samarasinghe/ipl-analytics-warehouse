@@ -40,7 +40,7 @@ Cricsheet CSVs → PostgreSQL (raw) → dbt staging → dbt intermediate → dbt
 ## Run locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ipl-analytics.git
+git clone https://github.com/Imasha-Samarasinghe/ipl-analytics-warehouse
 cd ipl-analytics
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt
