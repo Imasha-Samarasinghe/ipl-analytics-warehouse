@@ -3,10 +3,10 @@
 An analytical data warehouse built on 16 seasons of IPL ball-by-ball data,
 modelled with dbt and visualised with Streamlit.
 
-![Dashboard](assets/png1)
-![Dashboard](assets/png2)
-![Dashboard](assets/png3)
-![Dashboard](assets/png4)
+![Dashboard](assets/png1.png)
+![Dashboard](assets/png2.png)
+![Dashboard](assets/png3.png)
+![Dashboard](assets/png4.png)
 
 ## Architecture
 
