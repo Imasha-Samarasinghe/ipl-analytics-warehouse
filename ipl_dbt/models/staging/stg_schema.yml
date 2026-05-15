@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deliveries
+    description: "Cleaned ball-by-ball delivery data with derived flags"
+    columns:
+      - name: match_id
+        description: "Match identifier"
+        tests:
+          - not_null
+      - name: batter
+        tests:
+          - not_null
+      - name: bowler
+        tests:
+          - not_null
+      - name: total_runs
+        tests:
+          - not_null
+      - name: is_wicket
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: is_wide
+        tests:
+          - accepted_values:
+              values: [0, 1]
+      - name: is_six
+        tests:
+          - accepted_values:
+              values: [0, 1]
+
+  - name: stg_matches
+    description: "Cleaned match-level data with result flags"
+    columns:
+      - name: match_id
+        description: "Primary key"
+        tests:
+          - not_null
+          - unique
+      - name: match_date
+        tests:
+          - not_null
+      - name: winner
+        tests:
+          - not_null

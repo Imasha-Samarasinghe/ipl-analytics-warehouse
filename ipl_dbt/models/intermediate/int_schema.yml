@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_batting_stats
+    description: "Batting performance aggregated per player per match"
+    columns:
+      - name: match_id
+        tests:
+          - not_null
+      - name: batter
+        tests:
+          - not_null
+      - name: runs_scored
+        tests:
+          - not_null
+      - name: strike_rate
+        tests:
+          - not_null
+
+  - name: int_bowling_stats
+    description: "Bowling performance aggregated per bowler per match"
+    columns:
+      - name: match_id
+        tests:
+          - not_null
+      - name: bowler
+        tests:
+          - not_null
+
+  - name: int_team_results
+    description: "One row per team per match — win/loss record"
+    columns:
+      - name: match_id
+        tests:
+          - not_null
+      - name: team
+        tests:
+          - not_null
+      - name: won
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]

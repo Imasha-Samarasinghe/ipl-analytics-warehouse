@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw IPL data loaded from Cricsheet CSVs"
+
+    # PostgreSQL schema where raw tables exist
+    schema: public
+
+    tables:
+
+      # Raw deliveries table
+      - name: raw_deliveries
+        description: "Ball-by-ball delivery data for all IPL matches"
+
+        columns:
+          - name: match_id
+            description: "Foreign key to raw_matches"
+
+          - name: is_wicket
+            description: "1 if wicket fell, else 0"
+
+      # Raw matches table
+      - name: raw_matches
+        description: "Match-level IPL data"
+
+        columns:
+          - name: id
+            description: "Unique match identifier"

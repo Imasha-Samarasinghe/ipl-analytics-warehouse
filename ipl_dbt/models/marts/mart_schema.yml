@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: dim_batting_records
+    description: "All-time career batting stats per player"
+    columns:
+      - name: player_name
+        tests:
+          - not_null
+          - unique
+      - name: career_runs
+        tests:
+          - not_null
+      - name: runs_rank
+        tests:
+          - not_null
+
+  - name: dim_bowling_records
+    description: "All-time career bowling stats per player"
+    columns:
+      - name: player_name
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_team_season_stats
+    description: "Team performance aggregated by season"
+    columns:
+      - name: team
+        tests:
+          - not_null
+      - name: season
+        tests:
+          - not_null
+      - name: win_rate_pct
+        tests:
+          - not_null
+
+  - name: fct_batting_by_season
+    description: "Player batting stats broken down by season"
+    columns:
+      - name: player_name
+        tests:
+          - not_null
+      - name: season
+        tests:
+          - not_null
